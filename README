@@ -1,0 +1,35 @@
+# Room Temperature and Humidity Monitor
+
+## Project
+An ESP32 reads temperature and humidity from a DHT22 sensor and sends the readings over Wi-Fi to a ThingSpeak channel. The channel displays the readings as graphs.
+
+## Components
+- ESP32
+- DHT22 sensor
+- Wokwi simulator
+- ThingSpeak channel
+
+## Connections
+| DHT22 pin | ESP32 pin |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| SDA / DATA | GPIO 15 |
+
+## Data flow
+DHT22 → ESP32 → Wi-Fi → ThingSpeak → dashboard graphs
+
+## Update interval
+The ESP32 sends a reading every 20 seconds.
+
+## Run the simulation
+1. Open the Wokwi project.
+2. Start the simulation.
+3. Open Serial Monitor and select 115200 baud.
+4. View the graphs in the ThingSpeak channel's Private View.
+
+## Reliability and power notes
+The ESP32 checks its Wi-Fi connection and tries to reconnect if it drops. This project is simulated in Wokwi, so it does not measure real battery life.
+
+## Secrets
+Do not publish the ThingSpeak Write API Key in firmware, screenshots, or this repository.
